@@ -1,7 +1,7 @@
-// 1. Dark mode: the button flips the "dark" class on <html>; style.css does the rest.
+// 1. Light/dark: the button flips the "light" class on <html>; style.css does the rest.
 document.getElementById("theme").addEventListener("click", () => {
-  const dark = document.documentElement.classList.toggle("dark");
-  localStorage.setItem("theme", dark ? "dark" : "light");
+  const light = document.documentElement.classList.toggle("light");
+  localStorage.setItem("theme", light ? "light" : "dark");
 });
 
 // 2. Footer year
@@ -12,7 +12,6 @@ const reveal = new IntersectionObserver((entries) => {
   for (const e of entries) {
     if (e.isIntersecting) {
       e.target.classList.add("in");
-      e.target.querySelectorAll(".card").forEach((c) => c.classList.add("seen"));
       reveal.unobserve(e.target);
     }
   }
@@ -22,12 +21,25 @@ document.querySelectorAll(".section").forEach((s) => {
   reveal.observe(s);
 });
 
-// 4. Hero background: a grid of dots that swell and turn orange near your cursor.
-const canvas = document.getElementById("dots");
+// 4. Hero starfield: stars twinkle slowly, drift a little with your cursor,
+//    and the ones near the cursor glow brighter.
+const canvas = document.getElementById("sky");
 const ctx = canvas.getContext("2d");
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const GAP = 28;
-let w, h, mouse = { x: -999, y: -999 };
+let w, h, stars = [];
+let mouse = { x: -999, y: -999 }, drift = { x: 0, y: 0 }, target = { x: 0, y: 0 };
+
+function makeStars() {
+  const count = Math.round((w * h) / 2600);       // density scales with screen size
+  stars = Array.from({ length: count }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: Math.random() < 0.08 ? 1.6 + Math.random() : 0.4 + Math.random() * 0.9,
+    depth: 0.2 + Math.random() * 0.8,              // closer stars move more
+    phase: Math.random() * Math.PI * 2,
+    speed: 0.5 + Math.random() * 1.5,
+  }));
+}
 
 function resize() {
   const dpr = window.devicePixelRatio || 1;
@@ -36,41 +48,51 @@ function resize() {
   canvas.width = w * dpr;
   canvas.height = h * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  draw();
+  makeStars();
+  draw(0);
 }
 
-function draw() {
-  const css = getComputedStyle(document.documentElement);
-  const line = css.getPropertyValue("--line").trim();
-  const accent = css.getPropertyValue("--accent").trim();
+function draw(t) {
+  const rgb = getComputedStyle(document.documentElement).getPropertyValue("--star").trim();
+  drift.x += (target.x - drift.x) * 0.05;
+  drift.y += (target.y - drift.y) * 0.05;
   ctx.clearRect(0, 0, w, h);
-  for (let x = GAP / 2; x < w; x += GAP) {
-    for (let y = GAP / 2; y < h; y += GAP) {
-      const d = Math.hypot(x - mouse.x, y - mouse.y);
-      const near = Math.max(0, 1 - d / 160);       // 1 right under the cursor, 0 far away
-      ctx.fillStyle = near > 0.15 ? accent : line;
-      ctx.globalAlpha = near > 0.15 ? 0.25 + near * 0.6 : 1;
-      ctx.beginPath();
-      ctx.arc(x, y, 1.4 + near * 3, 0, Math.PI * 2);
-      ctx.fill();
-    }
+  for (const s of stars) {
+    const x = s.x + drift.x * s.depth;
+    const y = s.y + drift.y * s.depth;
+    const twinkle = still ? 0.8 : 0.55 + 0.45 * Math.sin(t / 1000 * s.speed + s.phase);
+    const near = Math.max(0, 1 - Math.hypot(x - mouse.x, y - mouse.y) / 140);
+    ctx.fillStyle = `rgba(${rgb}, ${Math.min(1, twinkle * 0.8 + near * 0.6)})`;
+    ctx.beginPath();
+    ctx.arc(x, y, s.r + near * 1.4, 0, Math.PI * 2);
+    ctx.fill();
   }
-  ctx.globalAlpha = 1;
 }
 
-if (!still) {
-  const hero = canvas.parentElement;
-  hero.addEventListener("pointermove", (e) => {
-    const r = canvas.getBoundingClientRect();
-    mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
-    requestAnimationFrame(draw);
-  });
-  hero.addEventListener("pointerleave", () => {
-    mouse = { x: -999, y: -999 };
-    requestAnimationFrame(draw);
-  });
+// Only animate while the hero is on screen, to save battery.
+let visible = true;
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
+function loop(t) {
+  if (visible) draw(t);
+  requestAnimationFrame(loop);
 }
+
+const hero = canvas.parentElement;
+hero.addEventListener("pointermove", (e) => {
+  const r = canvas.getBoundingClientRect();
+  mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
+  target = { x: (mouse.x / w - 0.5) * -24, y: (mouse.y / h - 0.5) * -24 };
+  if (still) draw(0);
+});
+hero.addEventListener("pointerleave", () => {
+  mouse = { x: -999, y: -999 };
+  target = { x: 0, y: 0 };
+  if (still) draw(0);
+});
 window.addEventListener("resize", resize);
-// Redraw when the theme changes so the dots match the new colors.
-new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+// Redraw when the theme changes so the stars match the new colors.
+new MutationObserver(() => draw(performance.now()))
+  .observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
 resize();
+if (!still) requestAnimationFrame(loop);

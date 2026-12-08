@@ -3,33 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shriya | Portfolio</title>
-  <meta name="description" content="Shriya's portfolio: projects, skills, and how to get in touch.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23e4572e'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Georgia,serif'>s</text></svg>">
+  <title>Shriya Kunnanath | Portfolio</title>
+  <meta name="description" content="Shriya Kunnanath: Computer Science + Astronomy at UIUC. Research, projects, and how to get in touch.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b1026'/><path d='M50 18l7 25 25 7-25 7-7 25-7-25-25-7 25-7z' fill='%23c4b5fd'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <!-- Runs before the page draws, so a saved dark-mode choice doesn't flash white first. -->
+  <!-- Dark (night sky) is the default. Runs before the page draws so a saved "light" choice doesn't flash. -->
   <script>
-    if (localStorage.getItem("theme") === "dark" ||
-        (!localStorage.getItem("theme") && matchMedia("(prefers-color-scheme: dark)").matches)) {
-      document.documentElement.classList.add("dark");
-    }
+    if (localStorage.getItem("theme") === "light") document.documentElement.classList.add("light");
   </script>
 </head>
 <body>
   <a class="skip" href="#about">Skip to content</a>
 
   <header class="nav">
-    <a class="logo" href="#top" aria-label="Back to top">sk<span>.</span></a>
+    <a class="logo" href="#top" aria-label="Back to top">SK<span>✦</span></a>
     <nav aria-label="Sections">
       <a href="#about">About</a>
-      <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
-    <button id="theme" class="theme" type="button" aria-label="Toggle dark mode">
+    <button id="theme" class="theme" type="button" aria-label="Switch between light and dark mode">
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
     </button>
@@ -38,88 +36,87 @@
   <main id="top">
     <!-- ============ INTRO ============ -->
     <section class="hero">
-      <canvas id="dots" aria-hidden="true"></canvas>
+      <canvas id="sky" aria-hidden="true"></canvas>
       <div class="hero-text">
-        <p class="eyebrow">Computer science student</p>
-        <h1>Hi, I'm <em>Shriya</em>.</h1>
-        <!-- TODO: rewrite this tagline in your own words. One line: what you do / what you like to build. -->
-        <p class="tagline">I build small, useful things, and I like it when they actually get used.</p>
-        <div class="cta">
-          <a class="btn primary" href="#projects">See my work</a>
-          <a class="btn" href="#contact">Get in touch</a>
-        </div>
+        <p class="eyebrow">Computer Science + Astronomy @ UIUC</p>
+        <h1>Shriya <em>Kunnanath</em></h1>
+        <p class="tagline">I'm interested in the intersection of technology, science, and the problems we can solve by bringing them together.</p>
+        <p class="sub">Currently exploring software development, machine learning, and computational astronomy at the University of Illinois Urbana-Champaign.</p>
+        <a class="btn primary" href="#about">Explore my work <span aria-hidden="true">↓</span></a>
       </div>
     </section>
 
     <!-- ============ ABOUT ============ -->
     <section id="about" class="section">
-      <h2><span class="num">01</span> About</h2>
-      <div class="about">
-        <div class="about-text">
-          <!--
-            TODO: write this yourself. The course grades it on your own voice, at least 3 sentences.
-            Ideas: what got you into CS, what you're proud of this semester (Apartment Hunter?),
-            what you like outside of class, what you want to work on next.
-          -->
-          <p class="todo">TODO: Write your about section here, in your own words (3+ sentences).</p>
-        </div>
-        <ul class="facts">
-          <!-- TODO: check these; edit or delete any line. -->
-          <li><span>Studying</span>Computer Science</li>
-          <li><span>Currently</span>CS 124 Honors</li>
-          <li><span>Based in</span><span class="todo">TODO: city</span></li>
-        </ul>
+      <h2><span class="num">01</span> A little about me</h2>
+      <div class="about-text">
+        <p>I'm a freshman at the University of Illinois Urbana-Champaign studying Computer Science and Astronomy. I've always been interested in understanding how things work, whether that's through writing code, exploring scientific questions, or building something from an idea.</p>
+        <p>A lot of my interests lie in the intersection of computer science and other fields. I've worked on projects involving machine learning, data analysis, and astronomy, including research exploring how machine learning can be used to study geomagnetic storms. I also enjoy developing applications that have a more direct impact on people's everyday lives.</p>
+        <p>Outside of coursework and research, I like experimenting with new technologies, collaborating with others, and taking on projects that push me to learn something new. I'm still figuring out exactly where I want to take my interests, but I enjoy the process of exploring different possibilities and turning ideas into something tangible.</p>
       </div>
-    </section>
 
-    <!-- ============ SKILLS ============ -->
-    <section id="skills" class="section">
-      <h2><span class="num">02</span> Skills</h2>
-      <!-- TODO: keep only what you'd be comfortable being asked about in an interview. -->
-      <div class="skills">
-        <div class="skill-group">
-          <h3>Languages</h3>
-          <ul class="chips">
-            <li>Java</li><li>Kotlin</li><li>C++</li><li>JavaScript</li><li>HTML &amp; CSS</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Tools</h3>
-          <ul class="chips">
-            <li>Git &amp; GitHub</li><li>GitHub Actions</li><li>GitHub Pages</li><li>Arduino</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Topics</h3>
-          <ul class="chips">
-            <li>Data structures</li><li>Web apps</li><li>Robotics</li>
-          </ul>
-        </div>
-      </div>
+      <h3 class="subhead">What I'm interested in</h3>
+      <ul class="interests">
+        <li>
+          <span class="icon" aria-hidden="true">◇</span>
+          <strong>Machine Learning &amp; AI</strong>
+          <p>Exploring how models can identify patterns, make predictions, and solve problems using data.</p>
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">✦</span>
+          <strong>Computational Astronomy</strong>
+          <p>Using programming and data analysis to better understand astronomical phenomena.</p>
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">⌘</span>
+          <strong>Software Development</strong>
+          <p>Building applications and experimenting with different technologies.</p>
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">◎</span>
+          <strong>Research</strong>
+          <p>Investigating questions that combine multiple fields and finding new ways to approach them.</p>
+        </li>
+      </ul>
     </section>
 
     <!-- ============ PROJECTS ============ -->
     <section id="projects" class="section">
-      <h2><span class="num">03</span> Projects</h2>
+      <h2><span class="num">02</span> Projects</h2>
       <div class="projects">
 
-        <article class="card featured">
-          <div class="card-art art-apartment" aria-hidden="true">
-            <!-- A tiny floor plan, drawn in SVG -->
+        <article class="card">
+          <div class="card-art art-nature" aria-hidden="true">
             <svg viewBox="0 0 200 120">
-              <rect x="20" y="15" width="160" height="90" rx="3"/>
-              <path d="M95 15v40M95 75v30M20 60h45M85 60h10M130 15v55h50"/>
-              <circle cx="155" cy="40" r="6" class="pin"/>
+              <circle cx="150" cy="38" r="14" class="fill-accent"/>
+              <path class="hill back" d="M0 92 C40 60 70 62 105 84 S170 70 200 80 V120 H0z"/>
+              <path class="hill" d="M0 104 C50 82 90 86 130 100 S180 96 200 98 V120 H0z"/>
+              <path class="tree" d="M52 98V74M52 74l-9 10M52 80l8-8"/>
             </svg>
           </div>
           <div class="card-body">
-            <p class="card-kicker">Live app · updated daily</p>
+            <p class="card-kicker">Application development</p>
+            <h3>Serene Scapes</h3>
+            <p>Built an application centered around connecting people with nature. Includes weather information, nature walk audio, meditation exercises, daily challenges, and fun facts to encourage people to spend more time outdoors.</p>
+            <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>APIs</li></ul>
+            <!-- TODO: add a link to the code or a demo, if you have one, e.g.
+            <div class="links"><a href="https://github.com/shriyak26/..." target="_blank" rel="noopener">Code ↗</a></div> -->
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-art art-apartment" aria-hidden="true">
+            <svg viewBox="0 0 200 120">
+              <rect x="20" y="15" width="160" height="90" rx="3"/>
+              <path d="M95 15v40M95 75v30M20 60h45M85 60h10M130 15v55h50"/>
+              <circle cx="155" cy="40" r="6" class="fill-accent"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <p class="card-kicker">Full-stack development · live</p>
             <h3>Apartment Hunter</h3>
-            <!-- TODO: describe it yourself in 1–2 sentences: what problem it solves, who it's for, what you're proud of. -->
-            <p class="todo">TODO: What does Apartment Hunter do, and why did you build it?</p>
-            <ul class="tags">
-              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Actions</li>
-            </ul>
+            <p>Developed an apartment search application based on my own experience looking for housing in Champaign-Urbana. Designed the experience around the entire process, from finding and comparing apartments to applying and moving in.</p>
+            <ul class="tags"><li>JavaScript</li><li>APIs</li><li>Web development</li></ul>
             <div class="links">
               <a href="https://shriyak26.github.io/apartment-hunter/" target="_blank" rel="noopener">Live demo ↗</a>
               <a href="https://github.com/shriyak26/apartment-hunter" target="_blank" rel="noopener">Code ↗</a>
@@ -127,54 +124,79 @@
           </div>
         </article>
 
-        <article class="card">
-          <div class="card-art art-robot" aria-hidden="true">
-            <!-- A path on a grid, like the Robot Tour track -->
-            <svg viewBox="0 0 200 120">
-              <path class="grid" d="M40 10v100M80 10v100M120 10v100M160 10v100M20 40h160M20 80h160"/>
-              <path class="route" d="M30 100H60V60h40V20h40v60h30"/>
-              <circle cx="30" cy="100" r="5" class="pin"/>
-            </svg>
-          </div>
-          <div class="card-body">
-            <p class="card-kicker">Science Olympiad · team project · 2023–24</p>
-            <h3>Robot Tour</h3>
-            <!-- TODO: describe it yourself: what the robot had to do, what your part was, how it went. -->
-            <p class="todo">TODO: What did the robot do, and what was your role on the team?</p>
-            <ul class="tags">
-              <li>C++</li><li>Arduino</li><li>Hardware</li>
-            </ul>
-            <div class="links">
-              <a href="https://github.com/shriyak26/scioly-robot-tour" target="_blank" rel="noopener">Code ↗</a>
-            </div>
-          </div>
-        </article>
+      </div>
+    </section>
 
-        <!--
-          To add another project (HackIllinois? revamp?), copy one <article class="card"> ... </article>
-          block above, paste it here, and change the title, text, tags, and links.
-        -->
+    <!-- ============ RESEARCH ============ -->
+    <section id="research" class="section">
+      <h2><span class="num">03</span> Research</h2>
+      <article class="research">
+        <div class="research-art" aria-hidden="true">
+          <!-- A stylized Dst index curve: a storm's sudden commencement, main phase, and recovery -->
+          <svg viewBox="0 0 320 170">
+            <path class="axis" d="M30 20v130M30 60h270"/>
+            <path class="curve" d="M30 60 C55 60 62 58 72 50 C80 44 86 52 94 70 C104 96 112 132 122 136 C132 140 140 118 160 100 C190 76 230 66 300 62"/>
+            <circle cx="122" cy="136" r="5" class="fill-accent"/>
+            <text x="58" y="38">commencement</text>
+            <text x="130" y="150">main phase</text>
+            <text x="210" y="88">recovery</text>
+            <text x="6" y="64" class="label">0</text>
+            <text x="4" y="16" class="label">Dst</text>
+          </svg>
+        </div>
+        <div class="research-body">
+          <p class="card-kicker">Research · Space weather</p>
+          <h3>Machine Learning Analysis of Geomagnetic Storms</h3>
+          <p>Researched how geomagnetic storms evolve across Solar Cycles 19 and 25 using the Dst index. Developed a machine learning model to classify different storm phases using historical geomagnetic data.</p>
+          <ul class="tags"><li>Python</li><li>PyTorch</li><li>CNN</li><li>XGBoost</li><li>Pandas</li></ul>
+          <!-- TODO: link a poster, paper, or repo if you can share one, or delete this comment. -->
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="section">
+      <h2><span class="num">04</span> Skills</h2>
+      <div class="skills">
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <ul class="chips"><li>Java</li><li>Python</li><li>JavaScript</li><li>C++</li><li>HTML</li><li>CSS</li><li>SQL</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Machine learning</h3>
+          <ul class="chips"><li>PyTorch</li><li>CNNs</li><li>XGBoost</li><li>Isolation Forest</li><li>Reservoir Computing</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Development</h3>
+          <ul class="chips"><li>React</li><li>Node.js</li><li>Git</li><li>APIs</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Data</h3>
+          <ul class="chips"><li>Pandas</li><li>NumPy</li><li>Data analysis</li><li>Data visualization</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Other</h3>
+          <ul class="chips"><li>Unix</li><li>MySQL</li></ul>
+        </div>
       </div>
     </section>
 
     <!-- ============ CONTACT ============ -->
     <section id="contact" class="section contact">
-      <h2><span class="num">04</span> Contact</h2>
-      <p class="contact-lead">Want to talk about a project, an internship, or anything on this page? Reach out.</p>
-      <div class="contact-links">
-        <!-- TODO: put your email in BOTH places below (your Illinois email is fine). -->
-        <a class="big-link todo" href="mailto:TODO@illinois.edu">TODO@illinois.edu</a>
-        <div class="small-links">
-          <a href="https://github.com/shriyak26" target="_blank" rel="noopener">GitHub ↗</a>
-          <!-- TODO: add your LinkedIn URL, or delete this line. -->
-          <a class="todo" href="https://www.linkedin.com/in/TODO" target="_blank" rel="noopener">LinkedIn ↗</a>
-        </div>
+      <h2><span class="num">05</span> Let's connect</h2>
+      <p class="contact-lead">I'm always interested in meeting people who enjoy building things, exploring new ideas, and working on interesting problems. Feel free to reach out!</p>
+      <!-- TODO: put your UIUC email in BOTH places on the next line. -->
+      <a class="big-link todo" href="mailto:TODO@illinois.edu">TODO@illinois.edu</a>
+      <div class="small-links">
+        <a href="https://github.com/shriyak26" target="_blank" rel="noopener">GitHub ↗</a>
+        <!-- TODO: add your LinkedIn URL, or delete this line. -->
+        <a class="todo" href="https://www.linkedin.com/in/TODO" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>© <span id="year">2026</span> Shriya · Made by hand (and an agent) in HTML, CSS &amp; JS</p>
+    <p>© <span id="year">2026</span> Shriya Kunnanath</p>
     <a href="#top">Back to top ↑</a>
   </footer>
 
