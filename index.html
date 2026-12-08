@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shriya | Portfolio</title>
+  <meta name="description" content="Shriya's portfolio: projects, skills, and how to get in touch.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23e4572e'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Georgia,serif'>s</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Runs before the page draws, so a saved dark-mode choice doesn't flash white first. -->
+  <script>
+    if (localStorage.getItem("theme") === "dark" ||
+        (!localStorage.getItem("theme") && matchMedia("(prefers-color-scheme: dark)").matches)) {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#about">Skip to content</a>
+
+  <header class="nav">
+    <a class="logo" href="#top" aria-label="Back to top">sk<span>.</span></a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="theme" class="theme" type="button" aria-label="Toggle dark mode">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- ============ INTRO ============ -->
+    <section class="hero">
+      <canvas id="dots" aria-hidden="true"></canvas>
+      <div class="hero-text">
+        <p class="eyebrow">Computer science student</p>
+        <h1>Hi, I'm <em>Shriya</em>.</h1>
+        <!-- TODO: rewrite this tagline in your own words. One line: what you do / what you like to build. -->
+        <p class="tagline">I build small, useful things, and I like it when they actually get used.</p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">See my work</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section">
+      <h2><span class="num">01</span> About</h2>
+      <div class="about">
+        <div class="about-text">
+          <!--
+            TODO: write this yourself. The course grades it on your own voice, at least 3 sentences.
+            Ideas: what got you into CS, what you're proud of this semester (Apartment Hunter?),
+            what you like outside of class, what you want to work on next.
+          -->
+          <p class="todo">TODO: Write your about section here, in your own words (3+ sentences).</p>
+        </div>
+        <ul class="facts">
+          <!-- TODO: check these; edit or delete any line. -->
+          <li><span>Studying</span>Computer Science</li>
+          <li><span>Currently</span>CS 124 Honors</li>
+          <li><span>Based in</span><span class="todo">TODO: city</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="section">
+      <h2><span class="num">02</span> Skills</h2>
+      <!-- TODO: keep only what you'd be comfortable being asked about in an interview. -->
+      <div class="skills">
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <ul class="chips">
+            <li>Java</li><li>Kotlin</li><li>C++</li><li>JavaScript</li><li>HTML &amp; CSS</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Tools</h3>
+          <ul class="chips">
+            <li>Git &amp; GitHub</li><li>GitHub Actions</li><li>GitHub Pages</li><li>Arduino</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Topics</h3>
+          <ul class="chips">
+            <li>Data structures</li><li>Web apps</li><li>Robotics</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="section">
+      <h2><span class="num">03</span> Projects</h2>
+      <div class="projects">
+
+        <article class="card featured">
+          <div class="card-art art-apartment" aria-hidden="true">
+            <!-- A tiny floor plan, drawn in SVG -->
+            <svg viewBox="0 0 200 120">
+              <rect x="20" y="15" width="160" height="90" rx="3"/>
+              <path d="M95 15v40M95 75v30M20 60h45M85 60h10M130 15v55h50"/>
+              <circle cx="155" cy="40" r="6" class="pin"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <p class="card-kicker">Live app · updated daily</p>
+            <h3>Apartment Hunter</h3>
+            <!-- TODO: describe it yourself in 1–2 sentences: what problem it solves, who it's for, what you're proud of. -->
+            <p class="todo">TODO: What does Apartment Hunter do, and why did you build it?</p>
+            <ul class="tags">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Actions</li>
+            </ul>
+            <div class="links">
+              <a href="https://shriyak26.github.io/apartment-hunter/" target="_blank" rel="noopener">Live demo ↗</a>
+              <a href="https://github.com/shriyak26/apartment-hunter" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-art art-robot" aria-hidden="true">
+            <!-- A path on a grid, like the Robot Tour track -->
+            <svg viewBox="0 0 200 120">
+              <path class="grid" d="M40 10v100M80 10v100M120 10v100M160 10v100M20 40h160M20 80h160"/>
+              <path class="route" d="M30 100H60V60h40V20h40v60h30"/>
+              <circle cx="30" cy="100" r="5" class="pin"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <p class="card-kicker">Science Olympiad · team project · 2023–24</p>
+            <h3>Robot Tour</h3>
+            <!-- TODO: describe it yourself: what the robot had to do, what your part was, how it went. -->
+            <p class="todo">TODO: What did the robot do, and what was your role on the team?</p>
+            <ul class="tags">
+              <li>C++</li><li>Arduino</li><li>Hardware</li>
+            </ul>
+            <div class="links">
+              <a href="https://github.com/shriyak26/scioly-robot-tour" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!--
+          To add another project (HackIllinois? revamp?), copy one <article class="card"> ... </article>
+          block above, paste it here, and change the title, text, tags, and links.
+        -->
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section contact">
+      <h2><span class="num">04</span> Contact</h2>
+      <p class="contact-lead">Want to talk about a project, an internship, or anything on this page? Reach out.</p>
+      <div class="contact-links">
+        <!-- TODO: put your email in BOTH places below (your Illinois email is fine). -->
+        <a class="big-link todo" href="mailto:TODO@illinois.edu">TODO@illinois.edu</a>
+        <div class="small-links">
+          <a href="https://github.com/shriyak26" target="_blank" rel="noopener">GitHub ↗</a>
+          <!-- TODO: add your LinkedIn URL, or delete this line. -->
+          <a class="todo" href="https://www.linkedin.com/in/TODO" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year">2026</span> Shriya · Made by hand (and an agent) in HTML, CSS &amp; JS</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
