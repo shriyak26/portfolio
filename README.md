@@ -15,7 +15,7 @@ Open `index.html` in a browser, or run `python -m http.server` and go to http://
 Search for leftover placeholders. This should print nothing:
 
 ```
-git grep -n TODO
+git grep -n TODO -- index.html
 ```
 
 ## Deploy
